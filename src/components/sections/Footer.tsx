@@ -1,181 +1,152 @@
+
 "use client";
 
-import Image from "next/image";
-import { Link } from "react-scroll";
 import { motion } from "framer-motion";
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
   FaGithub,
+  FaLinkedin,
+  FaArrowUp,
+  FaHeart,
+  FaCode,
 } from "react-icons/fa";
 
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Journey", href: "#journey" },
+  { name: "Contact", href: "#contact" },
+];
+
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <footer className="relative overflow-hidden bg-surface-400 border-t border-white/10">
+    <footer className="relative overflow-hidden border-t border-white/10 px-margin-mobile md:px-gutter">
 
-      {/* BACKGROUND GLOW */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-[-100px] left-[-100px] w-[320px] h-[320px] bg-[#00F5FF]/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-100px] right-[-100px] w-[320px] h-[320px] bg-[#FF00FF]/10 blur-[120px] rounded-full" />
-      </div>
+      <div className="max-w-container-max mx-auto py-14 md:py-16 relative z-10">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16">
+        {/* TOP SECTION */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 pb-12"
+        >
 
-        {/* LOGO */}
-        <div className="flex justify-center items-center gap-3 group">
+          {/* BRAND */}
+          <div>
+            <a
+              href="#home"
+              className="inline-block text-2xl md:text-3xl font-bold text-white tracking-tight"
+            >
+              ABU BAKKAR
+              <span className="text-[#00D5E8]">.</span>
+            </a>
 
-<div className="flex justify-center items-center gap-3 group">
+            <p className="text-[#00D5E8] text-sm font-medium mt-3 tracking-wide">
+              Full Stack Web Developer
+            </p>
 
-  {/* LOGO WITH FLOAT + GLOW */}
-  <div className="relative">
+            <p className="text-gray-400 text-sm leading-relaxed mt-5 max-w-md">
+              Building scalable web applications and exploring the world
+              of Backend Engineering, Database Engineering, and AI.
+            </p>
 
-    <Image
-      src="/bannarlogo.png"
-      alt="logo"
-      width={100}
-      height={100}
-      className="rounded-full animate-[float_4s_ease-in-out_infinite] group-hover:scale-110 transition"
-    />
+            {/* SOCIAL LINKS */}
+            <div className="flex items-center gap-3 mt-7">
 
-    {/* glow ring */}
-    {/* <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] blur-2xl opacity-20 group-hover:opacity-10 transition duration-500" /> */}
+              <a
+                href="https://github.com/abubakkarsiddik123"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="w-11 h-11 rounded-xl border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#00D5E8] hover:border-[#00D5E8] hover:bg-[#00D5E8]/10 transition-all duration-300"
+              >
+                <FaGithub className="text-lg" />
+              </a>
 
-  </div>
+              <a
+                href="https://linkedin.com/in/abubakkarsiddik07"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-11 h-11 rounded-xl border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#00D5E8] hover:border-[#00D5E8] hover:bg-[#00D5E8]/10 transition-all duration-300"
+              >
+                <FaLinkedin className="text-lg" />
+              </a>
 
+            </div>
+          </div>
 
+          {/* QUICK LINKS */}
+          <div className="md:justify-self-end md:w-full md:max-w-xs">
 
+            <h3 className="text-white font-semibold text-lg mb-6">
+              Quick Links
+            </h3>
 
-<motion.h1
-  initial={{ opacity: 0, y: 50 }}
-  animate={{
-    opacity: 1,
-    y: [0, -10, 0],
-  }}
-  transition={{
-    duration: 2,
-    ease: "easeInOut",
-    repeat: Infinity,
-    repeatType: "mirror",
-  }}
-  className="
-    font-display
-  text-2xl md:text-3xl font-semibold
-    text-transparent
-    bg-clip-text
-    bg-gradient-to-t
-    from-[#00F5FF]
-    via-[#8B5CF6]
-    to-[#FF00FF]
-  "
->
- ABU_BAKKAR // SIDDIK
-</motion.h1>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+              {navLinks.map((link, index) => (
+                <motion.a
+                  key={link.name}
+                  href={link.href}
+                  initial={{ opacity: 0, x: 10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08 }}
+                  className="group flex items-center gap-2 text-gray-400 text-sm hover:text-[#00D5E8] transition-colors duration-300"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00D5E8]/40 group-hover:bg-[#00D5E8] transition-colors" />
+                  {link.name}
+                </motion.a>
+              ))}
+            </div>
+          </div>
 
+        </motion.div>
 
-</div>
+        {/* DIVIDER */}
+        <div className="border-t border-white/10" />
 
-</div>
+        {/* BOTTOM SECTION */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5 pt-7">
 
-        {/* NAVIGATION */}
-    <div className="flex justify-center items-center flex-wrap gap-10 mt-10 text-sm md:text-base text-white/80">
+          {/* COPYRIGHT */}
+          <p className="text-gray-500 text-xs text-center md:text-left">
+            © {currentYear} Abu Bakkar Siddik. All rights reserved.
+          </p>
 
-  <Link
-    to="home"
-    smooth={true}
-    duration={500}
-    className="relative cursor-pointer transition-all duration-300 hover:text-white hover:scale-105 group"
-  >
-    Home
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] transition-all duration-300 group-hover:w-full"></span>
-  </Link>
+          {/* BUILT WITH */}
+          <div className="flex items-center gap-2 text-gray-500 text-xs">
+            <span>Built with</span>
+            <FaCode className="text-[#00D5E8]" />
+            <span>and</span>
+            <FaHeart className="text-red-400" />
+            <span>using Next.js & TypeScript</span>
+          </div>
 
-  <Link
-    to="about"
-    smooth={true}
-    duration={500}
-    className="relative cursor-pointer transition-all duration-300 hover:text-white hover:scale-105 group"
-  >
-    About Us
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] transition-all duration-300 group-hover:w-full"></span>
-  </Link>
+          {/* BACK TO TOP */}
+          <motion.button
+            onClick={scrollToTop}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="Back to top"
+            className="w-11 h-11 rounded-xl bg-[#00D5E8]/10 border border-[#00D5E8]/30 text-[#00D5E8] flex items-center justify-center hover:bg-[#00D5E8] hover:text-[#0B1026] transition-all duration-300"
+          >
+            <FaArrowUp />
+          </motion.button>
 
-  <Link
-    to="contact"
-    smooth={true}
-    duration={500}
-    className="relative cursor-pointer transition-all duration-300 hover:text-white hover:scale-105 group"
-  >
-    Contact Us
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] transition-all duration-300 group-hover:w-full"></span>
-  </Link>
-
-  <Link
-    to="projects"
-    smooth={true}
-    duration={500}
-    className="relative cursor-pointer transition-all duration-300 hover:text-white hover:scale-105 group"
-  >
-    Projects
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] transition-all duration-300 group-hover:w-full"></span>
-  </Link>
-
-  <Link
-    to="services"
-    smooth={true}
-    duration={500}
-    className="relative cursor-pointer transition-all duration-300 hover:text-white hover:scale-105 group"
-  >
-    Services
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-[#00F5FF] to-[#FF00FF] transition-all duration-300 group-hover:w-full"></span>
-  </Link>
-
-</div>
-
-        {/* SOCIAL ICONS */}
-     <div className="flex justify-center items-center gap-4 mt-10">
-
-  <a
-    href="https://www.facebook.com/share/1DQcYcVqFK/"
-    target="_blank"
-    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 text-white/70
-    transition-all duration-300 hover:scale-110 hover:-translate-y-1
-    hover:text-[#1877F2] hover:shadow-[0_0_15px_rgba(24,119,242,0.4)]"
-  >
-    <FaFacebookF />
-  </a>
-  <a
-    href="https://www.instagram.com/abubakkarsiddik1557?igsh=ZHIxMml4czVvMXJz"
-    target="_blank"
-    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 text-white/70
-    transition-all duration-300 hover:scale-110 hover:-translate-y-1
-    hover:text-[#E4405F] hover:shadow-[0_0_15px_rgba(228,64,95,0.4)]"
-  >
-    <FaInstagram />
-  </a>
-
-  <a
-    href="https://www.linkedin.com/in/abubakkarsiddik07/"
-    target="_blank"
-    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 text-white/70
-    transition-all duration-300 hover:scale-110 hover:-translate-y-1
-    hover:text-[#0A66C2] hover:shadow-[0_0_15px_rgba(10,102,194,0.4)]"
-  >
-    <FaLinkedinIn />
-  </a>
-
-  <a
-    href="https://github.com/abubakkarsiddik123"
-    target="_blank"
-    className="w-11 h-11 flex items-center justify-center rounded-full bg-white/5 text-white/70
-    transition-all duration-300 hover:scale-110 hover:-translate-y-1
-    hover:text-white hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]"
-  >
-    <FaGithub />
-  </a>
-
-</div>
-
+        </div>
       </div>
     </footer>
   );

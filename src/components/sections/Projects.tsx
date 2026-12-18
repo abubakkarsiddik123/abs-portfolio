@@ -1,209 +1,315 @@
 
-
-
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaGithub } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
+import { motion } from "framer-motion";
+
+import {
+  FaGithub,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
+
+const projects = [
+  {
+    number: "01",
+    title: "IdeaVault",
+    subtitle: "Startup Idea Sharing Platform",
+    description:
+      "A full-stack platform where users can create, explore, search and discuss startup ideas with secure authentication.",
+    image: "/project1.png",
+    technologies: [
+      "Next.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+    ],
+    live: "https://ideavault-ecru.vercel.app",
+    github: "",
+    type: "Full Stack Application",
+  },
+  {
+    number: "02",
+    title: "Rentora",
+    subtitle: "Rental Property Management Platform",
+    description:
+      "A rental platform where users can explore properties, manage bookings and handle secure payments.",
+    image: "/project2.png",
+    technologies: [
+      "Next.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+    ],
+    live: "https://rentora-client-two.vercel.app",
+    github: "",
+    type: "Full Stack Application",
+  },
+  {
+    number: "03",
+    title: "EventHive",
+    subtitle: "Event Management & Ticket Booking API",
+    description:
+      "A backend API where organizers can manage events and attendees can book tickets with secure JWT authentication and role-based authorization.",
+    image: "/project3.png",
+    technologies: [
+      "Node.js",
+      "Express.js",
+      "TypeScript",
+      "PostgreSQL",
+      "JWT",
+    ],
+    live: "https://event-hive-server-one.vercel.app",
+    github:
+      "https://github.com/abubakkarsiddik123/eventhive-server",
+    type: "Backend API",
+  },
+  {
+    number: "04",
+    title: "SunCart",
+    subtitle: "Modern E-commerce Application",
+    description:
+      "A modern web application built with a focus on responsive UI, authentication and smooth user experience.",
+    image: "/project4.png",
+    technologies: [
+      "Next.js",
+      "React",
+      "MongoDB",
+      "Better Auth",
+    ],
+    live: "",
+    github: "",
+    type: "Full Stack Application",
+  },
+  {
+    number: "05",
+    title: "Wanderlust",
+    subtitle: "Travel & Exploration Platform",
+    description:
+      "A web application designed to provide users with a smooth and engaging travel exploration experience.",
+    image: "/project5.png",
+    technologies: [
+      "Next.js",
+      "React",
+      "MongoDB",
+      "Better Auth",
+      "HeroUI",
+    ],
+    live: "",
+    github: "",
+    type: "Web Application",
+  },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut" as const,
+    },
+  },
+};
 
 export default function Projects() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-useEffect(() => {
-  gsap.registerPlugin(ScrollTrigger);
-
-  const cards = gsap.utils.toArray(".project-card");
-
-  // SMOOTH REVEAL ANIMATION
-  gsap.fromTo(
-    cards,
-    {
-      y: 60,
-      opacity: 0,
-      scale: 0.96,
-    },
-    {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      stagger: 0.15,
-      duration: 1.4,
-      ease: "expo.out",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    }
-  );
-
-  // VERY SMOOTH FLOATING EFFECT
-  cards.forEach((card: any, index) => {
-    gsap.to(card, {
-      y: -6,
-      duration: 3 + index * 0.2,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-    });
-  });
-}, []);
-
-  const projects = [
-    {
-      title: "KEEN_KEEPER",
-      desc: "Fullstack Task Manager",
-      image: "/project1.png",
-      github: "https://github.com/abubakkarsiddik123/Keen-Keeper",
-      live: "https://keen-keeper-olive-zeta.vercel.app",
-      color: "#00F5FF",
-    },
-    {
-      title: "DIGI_TOOLS",
-      desc: "SaaS Platform",
-      image: "/project2.png",
-      github: "https://github.com/abubakkarsiddik123/DigiTools-Platform",
-      live: "https://digitools-plat-form.netlify.app/",
-      color: "#FF8A00",
-    },
-    {
-      title: "AI_MODAL_HUB",
-      desc: "AI Tools Platform",
-      image: "/project3.png",
-      github: "https://github.com/abubakkarsiddik123/Ai-Modal-Hub",
-      live: "https://ai-hube.netlify.app/",
-      color: "#FF00FF",
-    },
-    {
-      title: "GitHub_Issues_Tracker",
-      desc: "Git Hub Issues Tracker",
-      image: "/project4.png",
-      github: "https://github.com/abubakkarsiddik123/Assingment-5-Github-Issuse-Tracker",
-      live: "https://abubakkarsiddik123.github.io/Assingment-5-Github-Issuse-Tracker/",
-      color: "#00FF85",
-    },
-    {
-      title: "Book_Vibes",
-      desc: "Book-Vibes-platform",
-      image: "/project5.png",
-      github: "https://github.com/abubakkarsiddik123/book-vibe",
-      live: "https://book-vibes-platfrom.netlify.app/",
-      color: "#8B5CF6",
-    },
-    {
-      title: "English_Janala",
-      desc: "English Learning Platform",
-      image: "/project6.png",
-      github: "https://abubakkarsiddik123.github.io/English-janala-code/",
-      live: "https://abubakkarsiddik123.github.io/English-janala-code/",
-      color: "#FFD600",
-    },
-  ];
-
   return (
     <section
       id="projects"
-      ref={sectionRef}
-      className="py-16 md:py-24 px-4 sm:px-6 md:px-gutter"
+      className="relative overflow-hidden px-5 py-24 text-[#E6EAF2] sm:px-8 lg:px-12 lg:py-32"
     >
-      <div className="max-w-container-max mx-auto">
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 text-center"
+        >
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-[#00D5E8]">
+            My Recent Work
+          </p>
 
-        {/* TITLE */}
-        <h2 className="text-[20px] sm:text-[24px] md:text-[26px] font-bold mb-14">
-          SELECTED_PROJECTS
-        </h2>
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            Selected{" "}
+            <span className="text-[#00D5E8]">
+              Projects
+            </span>
+          </h2>
 
-        {/* GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-10">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+            A collection of projects where I turn ideas into
+            functional web applications and backend solutions.
+          </p>
+        </motion.div>
 
-          {projects.map((project, i) => (
-            <div
-              key={i}
-              className="project-card group relative rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-4"
+        {/* Projects Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.08 }}
+          className="grid grid-cols-1 gap-8 md:grid-cols-2"
+        >
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.number}
+              variants={itemVariants}
+              className={`group min-w-0 ${
+                index === 0 ? "md:col-span-2" : ""
+              }`}
             >
-
-              {/* IMAGE */}
-              <div className="relative h-[260px] sm:h-[300px] md:h-[320px] overflow-hidden">
+              {/* Project Image */}
+              <div
+                className={`relative overflow-hidden rounded-xl border border-white/10 bg-[#111936]/60 ${
+                  index === 0
+                    ? "aspect-[16/8] lg:aspect-[16/7]"
+                    : "aspect-[16/10]"
+                }`}
+              >
                 <Image
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} project preview`}
                   fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  sizes={
+                    index === 0
+                      ? "(max-width: 768px) 100vw, 1200px"
+                      : "(max-width: 768px) 100vw, 600px"
+                  }
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                 />
 
-                {/* ANIMATED OVERLAY */}
-                <div
-                  className="absolute inset-0 opacity-20 mix-blend-screen animate-pulse"
-                  style={{
-                    background: `linear-gradient(135deg, transparent, ${project.color})`,
-                  }}
-                />
-              </div>
+                {/* Image Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1026]/90 via-[#0B1026]/10 to-transparent" />
 
-              {/* DARK OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
+                {/* Project Number */}
+                <div className="absolute bottom-5 left-5">
+                  <p className="text-xs font-semibold tracking-[0.25em] text-[#00D5E8]">
+                    PROJECT / {project.number}
+                  </p>
 
-              {/* CONTENT */}
-              <div className="absolute bottom-6 left-6 right-6 z-10">
+                  <p className="mt-2 text-sm font-medium text-white/80">
+                    {project.type}
+                  </p>
+                </div>
 
-                <h3
-                  className="text-white text-[26px] font-bold tracking-wide transition-all duration-500 group-hover:tracking-widest"
-                  style={{
-                    textShadow: "0 0 12px rgba(255,255,255,0.5)",
-                  }}
-                >
-                  {project.title}
-                </h3>
-
-                <p className="text-sm text-white/70 mb-4">
-                  {project.desc}
-                </p>
-
-                {/* LINKS */}
-                <div className="flex flex-wrap gap-4 text-sm">
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-white hover:scale-110 transition duration-300"
-                  >
-                    <FaGithub />
-                    Code
-                  </a>
-
+                {/* External Preview Icon */}
+                {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 font-semibold transition duration-300 hover:scale-110 hover:drop-shadow-[0_0_10px_currentColor]"
-                    style={{ color: project.color }}
+                    aria-label={`View ${project.title} live`}
+                    className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#0B1026]/70 text-white backdrop-blur-md transition-all duration-300 hover:border-[#00D5E8] hover:bg-[#00D5E8] hover:text-[#0B1026]"
                   >
-                    <FiExternalLink />
-                    Live
+                    <FaExternalLinkAlt className="text-sm" />
                   </a>
-
-                </div>
-
+                )}
               </div>
 
-              {/* GLOW BORDER */}
-              <div
-                className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"
-                style={{
-                  boxShadow: `0 0 20px ${project.color}`,
-                }}
-              />
+              {/* Project Details */}
+              <div className="px-1 pt-6">
+                <div className="mb-3">
+                  <h3 className="text-2xl font-bold transition-colors duration-300 group-hover:text-[#00D5E8] sm:text-3xl">
+                    {project.title}
+                  </h3>
 
-            </div>
+                  <p className="mt-1 text-sm font-medium text-[#00D5E8]/80">
+                    {project.subtitle}
+                  </p>
+                </div>
+
+                <p className="max-w-2xl text-sm leading-7 text-gray-400">
+                  {project.description}
+                </p>
+
+                {/* Technologies */}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-md border border-white/10 bg-[#111936]/60 px-3 py-1.5 text-xs font-medium text-gray-300 transition-colors duration-300 hover:border-[#00D5E8]/50 hover:text-[#00D5E8]"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Project Links */}
+                <div className="mt-6 flex flex-wrap items-center gap-5">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors duration-300 hover:text-[#00D5E8]"
+                    >
+                      Live Preview
+                      <FaExternalLinkAlt className="text-xs" />
+                    </a>
+                  )}
+
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors duration-300 hover:text-[#00D5E8]"
+                    >
+                      <FaGithub className="text-base" />
+                      Source Code
+                      <FaExternalLinkAlt className="text-xs" />
+                    </a>
+                  )}
+
+                  {!project.live && !project.github && (
+                    <span className="text-xs text-gray-500">
+                      Project links coming soon
+                    </span>
+                  )}
+                </div>
+              </div>
+            </motion.article>
           ))}
+        </motion.div>
 
-        </div>
+        {/* GitHub CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-20 flex flex-col items-center justify-center border-t border-white/10 pt-12 text-center"
+        >
+          <p className="text-sm text-gray-400">
+            Interested in exploring more of my work?
+          </p>
 
+          <a
+            href="https://github.com/abubakkarsiddik123"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-3 rounded-lg border border-[#00D5E8]/40 px-6 py-3 text-sm font-semibold text-[#00D5E8] transition-all duration-300 hover:bg-[#00D5E8] hover:text-[#0B1026]"
+          >
+            <FaGithub className="text-lg" />
+            Explore My GitHub
+            <FaExternalLinkAlt className="text-xs" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

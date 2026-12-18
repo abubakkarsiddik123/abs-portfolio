@@ -1,135 +1,173 @@
-
-
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  FaCode,
+  FaDatabase,
+  FaGraduationCap,
+  FaLaptopCode,
+} from "react-icons/fa";
+
+const highlights = [
+  {
+    icon: FaCode,
+    title: "Full Stack Development",
+    description:
+      "Building responsive web applications and developing REST APIs.",
+  },
+  {
+    icon: FaDatabase,
+    title: "Database Engineering",
+    description: "Learning relational database design, SQL, and PostgreSQL.",
+  },
+  {
+    icon: FaLaptopCode,
+    title: "Backend Engineering",
+    description:
+      "Exploring backend architecture, authentication, and scalable systems.",
+  },
+];
 
 export default function About() {
-  const skills = [
-    { name: "React", color: "#00F5FF" },
-    { name: "Next.js", color: "#FF00FF" },
-    { name: "Tailwind CSS", color: "#FFFFFF" },
-    { name: "UI/UX Design", color: "#00F5FF" },
-  ];
-
   return (
     <section
       id="about"
-      className="py-20 md:py-section-gap px-4 sm:px-6 md:px-gutter"
+      className="relative overflow-hidden px-5 py-24 md:px-8 lg:px-12"
     >
-      <div className="max-w-container-max mx-auto">
-
-        {/* MAIN CARD */}
+      <div className="mx-auto max-w-7xl">
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.8,
-            ease: "easeOut",
-          }}
           viewport={{ once: true }}
-          className="relative glass-card p-8 md:p-14 rounded-[2.5rem] md:rounded-[3rem] border border-white/10 overflow-hidden backdrop-blur-md md:backdrop-blur-xl"
+          transition={{ duration: 0.7 }}
+          className="mb-16 text-center"
         >
+          <span className="text-sm font-semibold uppercase tracking-[0.3em] text-[#00D5E8]">
+            Get To Know Me
+          </span>
 
-          {/* LIGHT GLOWS */}
-          <div className="absolute -top-20 -left-20 w-60 md:w-72 h-60 md:h-72 bg-[#FF00FF]/10 blur-2xl md:blur-3xl rounded-full" />
+          <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            About <span className="text-[#00D5E8]">Me</span>
+          </h2>
 
-          <div className="absolute -bottom-20 -right-20 w-60 md:w-72 h-60 md:h-72 bg-[#00F5FF]/10 blur-2xl md:blur-3xl rounded-full" />
-
-          {/* CONTENT */}
-          <div className="relative z-10 text-center">
-
-            {/* LABEL */}
-            <motion.span
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              viewport={{ once: true }}
-              className="text-[11px] sm:text-[12px] text-[#00F5FF] uppercase tracking-[0.3em]"
-            >
-              FRONTEND DEVELOPER
-            </motion.span>
-
-            {/* HEADING */}
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-[34px] sm:text-[44px] md:text-[56px] font-black mt-4 mb-6 text-white leading-tight"
-            >
-              Building Modern <br />
-              <span className="bg-gradient-to-r from-[#FF00FF] via-[#8B5CF6] to-[#00F5FF] bg-clip-text text-transparent">
-                Web Experiences
-              </span>
-            </motion.h2>
-
-            {/* DESCRIPTION */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-[15px] md:text-[18px] text-on-surface-variant max-w-2xl mx-auto leading-relaxed"
-            >
-              Hi, I’m{" "}
-              <span className="text-white font-semibold">
-                Abu Bakkar Siddik
-              </span>
-              . I’m a passionate Frontend Developer focused on creating fast,
-              responsive, and visually engaging web applications using React and
-              Next.js. I love turning complex ideas into simple, elegant, and
-              user-friendly interfaces.
-            </motion.p>
-
-            {/* DIVIDER */}
-            <motion.div
-              initial={{ width: 0, opacity: 0 }}
-              whileInView={{ width: 96, opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              viewport={{ once: true }}
-              className="h-[2px] bg-gradient-to-r from-[#FF00FF] to-[#00F5FF] mx-auto my-8 rounded-full"
-            />
-
-            {/* SKILLS */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: {
-                    staggerChildren: 0.1,
-                  },
-                },
-              }}
-              className="flex flex-wrap justify-center gap-3"
-            >
-
-              {skills.map((skill, i) => (
-                <motion.span
-                  key={i}
-                  variants={{
-                    hidden: { opacity: 0, y: 15 },
-                    visible: { opacity: 1, y: 0 },
-                  }}
-                  transition={{ duration: 0.4 }}
-                  className="text-[11px] sm:text-[12px] px-4 py-2 rounded-full border transition duration-300 md:hover:scale-105"
-                  style={{
-                    borderColor: skill.color,
-                    color: skill.color,
-                  }}
-                >
-                  {skill.name}
-                </motion.span>
-              ))}
-
-            </motion.div>
-
-          </div>
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#00D5E8] to-[#8B5CF6]" />
         </motion.div>
 
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* About Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h3 className="text-2xl font-bold leading-snug text-white sm:text-3xl">
+              Turning Ideas Into
+              <span className="text-[#00D5E8]"> Real Applications.</span>
+            </h3>
+
+            <div className="mt-7 space-y-5 text-sm leading-8 text-gray-400 sm:text-base">
+              <p>
+                Hello! I'm Abu Bakkar Siddik, a Full Stack Web Developer
+                passionate about building modern web applications and solving
+                practical problems through programming.
+              </p>
+
+              <p>
+                My programming journey started with learning web development.
+                Since then, I've been working with JavaScript, React, Next.js,
+                Node.js, and Express.js to build full-stack applications.
+              </p>
+
+              <p>
+                I'm currently continuing my learning journey through Programming
+                Hero Next Level, focusing on backend development, TypeScript,
+                PostgreSQL, and database design.
+              </p>
+
+              <p>
+                My goal is to grow as an engineer by understanding problems
+                deeply, writing maintainable code, and developing reliable
+                software systems.
+              </p>
+            </div>
+
+            {/* Education Info */}
+            <div className="mt-9 flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111936]/60 p-5 backdrop-blur-lg">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00D5E8]/10 text-[#00D5E8]">
+                <FaGraduationCap size={23} />
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-white">
+                  Diploma in Engineering
+                </h4>
+
+                <p className="mt-1 text-sm text-gray-400">
+                  Computer Science and Technology (CST)
+                </p>
+
+                <p className="mt-1 text-xs text-gray-500">
+                  Moulvibazar Polytechnic Institute · 6th Semester
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Highlights */}
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="space-y-5"
+          >
+            {highlights.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.12,
+                  }}
+                  className="group flex gap-5 rounded-2xl border border-white/10 bg-[#111936]/60 p-6 backdrop-blur-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#00D5E8]/40 hover:bg-[#111936]/90"
+                >
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#00D5E8]/10 text-[#00D5E8] transition-colors duration-300 group-hover:bg-[#00D5E8] group-hover:text-[#0B1026]">
+                    <Icon size={25} />
+                  </div>
+
+                  <div>
+                    <h4 className="text-lg font-semibold text-white">
+                      {item.title}
+                    </h4>
+
+                    <p className="mt-2 text-sm leading-7 text-gray-400">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            {/* Learning Mindset */}
+            <div className="rounded-2xl border border-[#8B5CF6]/20 bg-[#8B5CF6]/5 p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5CF6]">
+                My Engineering Mindset
+              </p>
+
+              <p className="mt-3 text-sm leading-7 text-gray-300">
+                Understand the problem. Think through the logic. Design a
+                solution. Build, test, and improve.
+              </p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
