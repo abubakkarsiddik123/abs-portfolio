@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
 import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/sections/Navbar";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -22,15 +24,26 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abu Bakkar Siddik | Frontend Developer",
-  description: "React & Next.js Developer building modern web apps.",
-  keywords: ["Next.js", "React", "Frontend Developer", "Portfolio"],
+  title: "Abu Bakkar Siddik | Full Stack Web Developer",
+  description:
+    "Full Stack Web Developer building modern web applications with React, Next.js, Node.js and Express.js. Currently exploring Backend Engineering, PostgreSQL and Database Engineering.",
+  keywords: [
+    "Full Stack Web Developer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Backend Engineering",
+    "Portfolio",
+  ],
   authors: [{ name: "Abu Bakkar Siddik" }],
-
   icons: {
     icon: "/bannarlogo.png",
   },
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,10 +57,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body
         className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <SmoothScroll>
+          <Navbar />
           {children}
         </SmoothScroll>
       </body>

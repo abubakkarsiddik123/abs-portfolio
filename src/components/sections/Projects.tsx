@@ -1,102 +1,75 @@
-
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
-import {
-  FaGithub,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 const projects = [
   {
     number: "01",
     title: "IdeaVault",
+    slug: "ideavault",
     subtitle: "Startup Idea Sharing Platform",
     description:
       "A full-stack platform where users can create, explore, search and discuss startup ideas with secure authentication.",
-    image: "/project1.png",
-    technologies: [
-      "Next.js",
-      "Express.js",
-      "MongoDB",
-      "Better Auth",
-    ],
+    image: "/project-1.png",
+    technologies: ["Next.js", "Express.js", "MongoDB", "Better Auth"],
     live: "https://ideavault-ecru.vercel.app",
-    github: "",
+    github: "https://github.com/abubakkarsiddik123/ideavault",
     type: "Full Stack Application",
   },
   {
     number: "02",
     title: "Rentora",
+    slug: "rentora",
     subtitle: "Rental Property Management Platform",
     description:
       "A rental platform where users can explore properties, manage bookings and handle secure payments.",
-    image: "/project2.png",
-    technologies: [
-      "Next.js",
-      "Express.js",
-      "MongoDB",
-      "Better Auth",
-      "Stripe",
-    ],
+    image: "/project-2.png",
+    technologies: ["Next.js", "Express.js", "MongoDB", "Better Auth", "Stripe"],
     live: "https://rentora-client-two.vercel.app",
-    github: "",
+    github: "https://github.com/abubakkarsiddik123/rentora-client",
     type: "Full Stack Application",
   },
   {
     number: "03",
     title: "EventHive",
+    slug: "eventhive",
     subtitle: "Event Management & Ticket Booking API",
     description:
       "A backend API where organizers can manage events and attendees can book tickets with secure JWT authentication and role-based authorization.",
-    image: "/project3.png",
-    technologies: [
-      "Node.js",
-      "Express.js",
-      "TypeScript",
-      "PostgreSQL",
-      "JWT",
-    ],
+    image: "/project-3.png",
+    technologies: ["Node.js", "Express.js", "TypeScript", "PostgreSQL", "JWT"],
     live: "https://event-hive-server-one.vercel.app",
-    github:
-      "https://github.com/abubakkarsiddik123/eventhive-server",
+    github: "https://github.com/abubakkarsiddik123/eventhive-server",
     type: "Backend API",
   },
   {
     number: "04",
     title: "SunCart",
+    slug: "suncart",
     subtitle: "Modern E-commerce Application",
     description:
       "A modern web application built with a focus on responsive UI, authentication and smooth user experience.",
-    image: "/project4.png",
-    technologies: [
-      "Next.js",
-      "React",
-      "MongoDB",
-      "Better Auth",
-    ],
-    live: "",
-    github: "",
+    image: "/project-4.png",
+    technologies: ["Next.js", "React", "MongoDB", "Better Auth"],
+    live: "https://sun-cart-phi.vercel.app/",
+    github: "https://github.com/abubakkarsiddik123/SunCart",
     type: "Full Stack Application",
   },
   {
     number: "05",
     title: "Wanderlust",
+    slug: "wanderlust",
     subtitle: "Travel & Exploration Platform",
     description:
       "A web application designed to provide users with a smooth and engaging travel exploration experience.",
-    image: "/project5.png",
-    technologies: [
-      "Next.js",
-      "React",
-      "MongoDB",
-      "Better Auth",
-      "HeroUI",
-    ],
-    live: "",
-    github: "",
+    image: "/project-5.png",
+    technologies: ["Next.js", "React", "MongoDB", "Better Auth", "HeroUI"],
+    live: "https://wanderlust-kappa-black.vercel.app/",
+    github: "https://github.com/abubakkarsiddik123/wanderlust",
     type: "Web Application",
   },
 ];
@@ -145,15 +118,12 @@ export default function Projects() {
           </p>
 
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Selected{" "}
-            <span className="text-[#00D5E8]">
-              Projects
-            </span>
+            Selected <span className="text-[#00D5E8]">Projects</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
-            A collection of projects where I turn ideas into
-            functional web applications and backend solutions.
+            A collection of projects where I turn ideas into functional web
+            applications and backend solutions.
           </p>
         </motion.div>
 
@@ -169,9 +139,7 @@ export default function Projects() {
             <motion.article
               key={project.number}
               variants={itemVariants}
-              className={`group min-w-0 ${
-                index === 0 ? "md:col-span-2" : ""
-              }`}
+              className={`group min-w-0 ${index === 0 ? "md:col-span-2" : ""}`}
             >
               {/* Project Image */}
               <div
@@ -251,6 +219,16 @@ export default function Projects() {
 
                 {/* Project Links */}
                 <div className="mt-6 flex flex-wrap items-center gap-5">
+                  {/* View Details */}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#00D5E8] px-5 py-2.5 text-sm font-semibold text-[#0B1026] transition-all duration-300 hover:bg-[#00baca] hover:shadow-lg hover:shadow-[#00D5E8]/20"
+                  >
+                    View Details
+                    <FaExternalLinkAlt className="text-xs" />
+                  </Link>
+
+                  {/* Live Preview */}
                   {project.live && (
                     <a
                       href={project.live}
@@ -263,6 +241,7 @@ export default function Projects() {
                     </a>
                   )}
 
+                  {/* Source Code */}
                   {project.github && (
                     <a
                       href={project.github}
@@ -274,12 +253,6 @@ export default function Projects() {
                       Source Code
                       <FaExternalLinkAlt className="text-xs" />
                     </a>
-                  )}
-
-                  {!project.live && !project.github && (
-                    <span className="text-xs text-gray-500">
-                      Project links coming soon
-                    </span>
                   )}
                 </div>
               </div>

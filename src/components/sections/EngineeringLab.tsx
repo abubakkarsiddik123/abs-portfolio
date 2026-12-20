@@ -6,7 +6,6 @@ import {
   FaDatabase,
   FaProjectDiagram,
   FaBrain,
-  FaArrowUpRightFromSquare,
   FaCode,
   FaTerminal,
   FaLayerGroup,
