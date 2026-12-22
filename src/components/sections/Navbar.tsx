@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaBars, FaTimes,  FaExternalLinkAlt } from "react-icons/fa";
+import { FaBars, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,6 +16,7 @@ const navLinks = [
   { name: "Engineering Lab", id: "engineering-lab" },
   { name: "Journey", id: "journey" },
   { name: "Bug Diary", id: "bug-diary" },
+  { name: "Blog", id: "blog" },
   { name: "Contact", id: "contact" },
 ];
 
@@ -41,7 +43,7 @@ export default function Navbar() {
       {
         rootMargin: "-25% 0px -60% 0px",
         threshold: [0, 0.1, 0.25, 0.5],
-      },
+      }
     );
 
     navLinks.forEach(({ id }) => {
@@ -68,6 +70,20 @@ export default function Navbar() {
     setIsMenuOpen(false);
   };
 
+  // Navigate without changing the URL hash
+  const handleNavigation = (id: string) => {
+    closeMenu();
+
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
@@ -77,10 +93,14 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8 lg:px-12">
+
         {/* LOGO */}
         <Link
-          href="#home"
-          onClick={closeMenu}
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavigation("home");
+          }}
           aria-label="Go to homepage"
           className="text-xl font-bold tracking-tight text-white transition-opacity duration-300 hover:opacity-80 sm:text-2xl"
         >
@@ -92,11 +112,11 @@ export default function Navbar() {
         {/* DESKTOP NAVIGATION */}
         <div className="hidden items-center gap-5 xl:gap-6 lg:flex">
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.id}
-              href={`#${link.id}`}
-              onClick={closeMenu}
-              className={`group relative whitespace-nowrap py-2 text-xs xl:text-sm font-medium transition-colors duration-300 ${
+              type="button"
+              onClick={() => handleNavigation(link.id)}
+              className={`group relative whitespace-nowrap py-2 text-xs font-medium transition-colors duration-300 xl:text-sm ${
                 activeSection === link.id
                   ? "text-[#00D5E8]"
                   : "text-gray-400 hover:text-white"
@@ -111,18 +131,19 @@ export default function Navbar() {
                     : "w-0 group-hover:w-full"
                 }`}
               />
-            </a>
+            </button>
           ))}
         </div>
 
         {/* CONTACT CTA */}
-        <a
-          href="#contact"
+        <button
+          type="button"
+          onClick={() => handleNavigation("contact")}
           className="hidden items-center gap-2 rounded-full border border-[#00D5E8]/40 px-4 py-2.5 text-sm font-semibold text-[#00D5E8] transition-all duration-300 hover:border-[#00D5E8] hover:bg-[#00D5E8]/10 xl:flex"
         >
           Let's Talk
           <FaExternalLinkAlt size={13} />
-        </a>
+        </button>
 
         {/* MOBILE MENU BUTTON */}
         <button
@@ -152,31 +173,31 @@ export default function Navbar() {
           >
             <div className="mx-auto flex max-w-7xl flex-col px-6 py-4">
               {navLinks.map((link, index) => (
-                <motion.a
+                <motion.button
                   key={link.id}
-                  href={`#${link.id}`}
-                  onClick={closeMenu}
+                  type="button"
+                  onClick={() => handleNavigation(link.id)}
                   initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.04 }}
-                  className={`border-b border-white/5 py-3.5 text-sm font-medium transition-colors ${
+                  className={`w-full border-b border-white/5 py-3.5 text-left text-sm font-medium transition-colors ${
                     activeSection === link.id
                       ? "text-[#00D5E8]"
                       : "text-gray-300 hover:text-white"
                   }`}
                 >
                   {link.name}
-                </motion.a>
+                </motion.button>
               ))}
 
-              <a
-                href="#contact"
-                onClick={closeMenu}
+              <button
+                type="button"
+                onClick={() => handleNavigation("contact")}
                 className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#00D5E8] px-5 py-3.5 text-sm font-semibold text-[#0B1026] transition-all hover:bg-[#00D5E8]/80"
               >
                 Let's Talk
                 <FaExternalLinkAlt size={13} />
-              </a>
+              </button>
             </div>
           </motion.div>
         )}
